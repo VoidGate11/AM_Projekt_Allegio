@@ -1,0 +1,12 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+.vs/
+*.user
+*.suo
+**/bin/
+**/obj/
+# OS-generated files
+.DS_Store

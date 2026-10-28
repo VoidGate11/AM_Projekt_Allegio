@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="Allegio.MainPage">
+
+    
+    
+    
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!--<VerticalStackLayout Grid.Row="0" BackgroundColor="AliceBlue">-->
+        
+            <SearchBar Placeholder="Czego szukasz?"
+                       WidthRequest="400"
+                       HeightRequest="50"
+                       BackgroundColor="LightGray"
+                       HorizontalOptions="Start"
+                       ></SearchBar>
+            <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Produkty}"
+                        Margin="10">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                            Stroke="#DDDDDD"
+                            StrokeThickness="1"
+                            Padding="15"
+                            Margin="0,5">
+
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Image Source="{Binding Image}" Grid.Column="0"
+                                WidthRequest="70"
+                                HeightRequest="70"
+                                Aspect="AspectFit" />
+
+
+                                <Label Text="{Binding Nazwa}" Grid.Column="1"
+                                   FontSize="18"
+                                   TextColor="Black"
+                                   VerticalOptions="Center" />
+
+                                <Label Grid.Column="2"
+                                   Text="{Binding Cena,
+                                       StringFormat='{0:F2} zł'}"
+                                   FontSize="16"
+                                   TextColor="DarkGreen"
+                                   VerticalOptions="Center" />
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="Blue" >
+                
+
+                    <VerticalStackLayout Spacing="5" Grid.Column="0">
+                        <ImageButton 
+                            WidthRequest="50"
+                            HeightRequest="50" ></ImageButton>
+
+                    <Label Text="Menu" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+                    </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5" Grid.Column="1">
+                        <ImageButton 
+                            WidthRequest="50"
+                            HeightRequest="50" ></ImageButton>
+
+                    <Label Text="Koszyk" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+                    </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5" Grid.Column="2">
+                        <ImageButton 
+                            WidthRequest="50"
+                            HeightRequest="50" ></ImageButton>
+                    
+                        <Label Text="Więcej" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+                    </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5" Grid.Column="3">
+                    <ImageButton 
+                        WidthRequest="50"
+                        HeightRequest="50" ></ImageButton>
+
+                    <Label Text="Ulubione" TextColor="White"
+                        HorizontalTextAlignment="Center" ></Label>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="5" Grid.Column="4">
+                    <ImageButton 
+                        WidthRequest="50"
+                        HeightRequest="50" ></ImageButton>
+
+                    <Label Text="Profil" TextColor="White"
+                        HorizontalTextAlignment="Center" ></Label>
+                </VerticalStackLayout>
+
+
+            </Grid>
+    <!--</VerticalStackLayout>-->
+    </Grid>
+
+
+</ContentPage>
