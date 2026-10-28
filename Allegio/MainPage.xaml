@@ -2,20 +2,25 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              
-             x:Class="Allegio.MainPage">
+             x:Class="Allegio.MainPage" BackgroundColor="White">
 
-    
-    
-    
+
+
+
     <Grid RowDefinitions="Auto,*,Auto">
         <!--<VerticalStackLayout Grid.Row="0" BackgroundColor="AliceBlue">-->
-        
-            <SearchBar Placeholder="Czego szukasz?"
+        <Border Padding="15"
+                Margin="0,5"
+                Stroke="#DDDDDD">
+                <SearchBar Placeholder="Czego szukasz?"
                        WidthRequest="400"
                        HeightRequest="50"
-                       BackgroundColor="LightGray"
-                       HorizontalOptions="Start"
-                       ></SearchBar>
+                       BackgroundColor="LightSteelBlue"
+                       HorizontalOptions="Center"
+                       Margin="0,5"
+                       >
+                </SearchBar>
+            </Border>
             <CollectionView Grid.Row="1"
                         ItemsSource="{Binding Produkty}"
                         Margin="10">
@@ -28,38 +33,65 @@
                             Padding="15"
                             Margin="0,5">
 
-                            <Grid ColumnDefinitions="Auto,*,Auto">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
                                 <Image Source="{Binding Image}" Grid.Column="0"
-                                WidthRequest="70"
-                                HeightRequest="70"
+                                WidthRequest="200"
+                                HeightRequest="200"
                                 Aspect="AspectFit" />
 
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
+                                <Label 
+                                Text="{Binding Nazwa}"
+                                FontSize="18"
+                                TextColor="Black"
+                                        />
 
-                                <Label Text="{Binding Nazwa}" Grid.Column="1"
-                                   FontSize="18"
-                                   TextColor="Black"
-                                   VerticalOptions="Center" />
+                                <Label
+                                Text="{Binding Cena,
+                                StringFormat='{0:F2} zł'}"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="DarkGreen"
+                                        />
+                                <Label Margin="0,10,0,0"
+                                Text="Stan: "
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="Black"
+                                        />
 
-                                <Label Grid.Column="2"
-                                   Text="{Binding Cena,
-                                       StringFormat='{0:F2} zł'}"
-                                   FontSize="16"
-                                   TextColor="DarkGreen"
-                                   VerticalOptions="Center" />
-
-                            </Grid>
+                                <Label
+                                Text="{Binding Stan}"
+                                FontSize="14"
+                                TextColor="Black"
+                                        />
+                                <Label
+                                Text="Opis: "
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="Black"
+                                        />
+                                <Label
+                                Text="{Binding Opis}"
+                                FontSize="14"
+                                TextColor="Black"
+                                        />
+                            </VerticalStackLayout>
+                        </Grid>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="Blue" >
+            <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="LightSteelBlue" >
                 
 
                     <VerticalStackLayout Spacing="5" Grid.Column="0">
                         <ImageButton 
-                            WidthRequest="50"
-                            HeightRequest="50" ></ImageButton>
+                            Source="menu.png"
+                            WidthRequest="25"
+                            HeightRequest="25" ></ImageButton>
 
                     <Label Text="Menu" TextColor="White"
                            HorizontalTextAlignment="Center" ></Label>
@@ -67,8 +99,9 @@
 
                 <VerticalStackLayout Spacing="5" Grid.Column="1">
                         <ImageButton 
-                            WidthRequest="50"
-                            HeightRequest="50" ></ImageButton>
+                            Source="koszyk.png"
+                            WidthRequest="25"
+                            HeightRequest="25" ></ImageButton>
 
                     <Label Text="Koszyk" TextColor="White"
                            HorizontalTextAlignment="Center" ></Label>
@@ -76,8 +109,9 @@
 
                 <VerticalStackLayout Spacing="5" Grid.Column="2">
                         <ImageButton 
-                            WidthRequest="50"
-                            HeightRequest="50" ></ImageButton>
+                            Source="wiecej.png"
+                            WidthRequest="25"
+                            HeightRequest="25" ></ImageButton>
                     
                         <Label Text="Więcej" TextColor="White"
                            HorizontalTextAlignment="Center" ></Label>
@@ -85,8 +119,9 @@
 
                 <VerticalStackLayout Spacing="5" Grid.Column="3">
                     <ImageButton 
-                        WidthRequest="50"
-                        HeightRequest="50" ></ImageButton>
+                        Source="star.png"
+                        WidthRequest="25"
+                        HeightRequest="25" ></ImageButton>
 
                     <Label Text="Ulubione" TextColor="White"
                         HorizontalTextAlignment="Center" ></Label>
@@ -94,8 +129,9 @@
 
                 <VerticalStackLayout Spacing="5" Grid.Column="4">
                     <ImageButton 
-                        WidthRequest="50"
-                        HeightRequest="50" ></ImageButton>
+                        Source="profil.png"
+                        WidthRequest="25"
+                        HeightRequest="25" ></ImageButton>
 
                     <Label Text="Profil" TextColor="White"
                         HorizontalTextAlignment="Center" ></Label>

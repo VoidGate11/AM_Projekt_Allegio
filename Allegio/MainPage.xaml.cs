@@ -21,21 +21,25 @@ public partial class MainPage : ContentPage
         {
             Nazwa = "MACBOOK AIR 13'",
             Cena = 4000m,
-            Image = "test.jpg"
+            Image = "test.jpg",
+            Stan = "Stan jak nowy",
+            Opis = "nie przyjmujemy zwroty"
         });
 
         Produkty.Add(new Produkty
         {
             Nazwa = "MACBOOK AIR 13'",
             Cena = 4000m,
-            Image = "test.jpg"
+            Image = "test.jpg",
+            Stan = "Stan jak nowy"
         });
 
         Produkty.Add(new Produkty
         {
             Nazwa = "MACBOOK AIR 13'",
             Cena = 4000m,
-            Image = "test.jpg"
+            Image = "test.jpg",
+            Stan = "Stan jak nowy"
         });
 
         Produkty.Add(new Produkty
