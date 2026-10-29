@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+           
+             x:Class="Allegio.Profil" BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto, * ,Auto">
+        <Border Padding="15"
+                Margin="0,5"
+                Stroke="#DDDDDD"></Border>
+
+
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="LightSteelBlue" >
+
+
+            <VerticalStackLayout Spacing="5" Grid.Column="0">
+                <ImageButton 
+                            Source="menu.png"
+                            WidthRequest="25"
+                            HeightRequest="25" ></ImageButton>
+
+                <Label Text="Menu" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5" Grid.Column="1">
+                <ImageButton 
+                            Source="koszyk.png"
+                            WidthRequest="25"
+                            HeightRequest="25"
+                            Clicked="OnKoszykClicked"></ImageButton>
+
+                <Label Text="Koszyk" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5" Grid.Column="2">
+                <ImageButton 
+                            Source="wiecej.png"
+                            WidthRequest="25"
+                            HeightRequest="25" ></ImageButton>
+
+                <Label Text="Więcej" TextColor="White"
+                           HorizontalTextAlignment="Center" ></Label>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5" Grid.Column="3">
+                <ImageButton 
+                        Source="star.png"
+                        WidthRequest="25"
+                        HeightRequest="25" ></ImageButton>
+
+                <Label Text="Ulubione" TextColor="White"
+                        HorizontalTextAlignment="Center" ></Label>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="5" Grid.Column="4">
+                <ImageButton 
+                        Source="profil.png"
+                        WidthRequest="25"
+                        HeightRequest="25"
+                        Clicked="OnProfilClicked"></ImageButton>
+
+                <Label Text="Profil" TextColor="White"
+                        HorizontalTextAlignment="Center" ></Label>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+
+</ContentPage>
