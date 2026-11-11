@@ -9,131 +9,142 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
         <!--<VerticalStackLayout Grid.Row="0" BackgroundColor="AliceBlue">-->
-        <Border Padding="15"
+        <Border Padding="0.5"
                 Margin="0,5"
-                Stroke="#DDDDDD">
+                Stroke="Transparent">
                 <SearchBar Placeholder="Czego szukasz?"
-                       WidthRequest="400"
+                       WidthRequest="300"
                        HeightRequest="50"
-                       BackgroundColor="LightSteelBlue"
+                       BackgroundColor="White"
                        HorizontalOptions="Center"
                        Margin="0,5"
                        >
                 </SearchBar>
             </Border>
-            <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Produkty}"
-                        Margin="10">
 
-                <CollectionView.ItemTemplate>
-                    <DataTemplate>
-                        <Border BackgroundColor="White"
-                            Stroke="#DDDDDD"
-                            StrokeThickness="1"
-                            Padding="15"
-                            Margin="0,5">
+        <CollectionView Grid.Row="1"
+                ItemsSource="{Binding Produkty}"
+                Margin="10">
 
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
-                                <Image Source="{Binding Image}" Grid.Column="0"
-                                WidthRequest="200"
-                                HeightRequest="200"
-                                Aspect="AspectFit" />
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
 
+                    <Border Stroke="Black"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="4"
+                    BackgroundColor="White"
+                    Margin="0,5"
+                    Padding="5">
+
+                        <Grid ColumnSpacing="10"
+                      ColumnDefinitions="3*,7*">
+
+                            <!-- Zdjęcie produktu -->
+                            <Border Grid.Column="0"
+                            Margin="5"
+                            Stroke="Transparent"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10">
+
+                                <Image Source="{Binding Image}"
+                               Aspect="AspectFit"
+                               VerticalOptions="Center"
+                               HorizontalOptions="Center"
+                               HeightRequest="110"/>
+                            </Border>
+
+                            <!-- Informacje o produkcie -->
                             <VerticalStackLayout Grid.Column="1"
-                                                 Spacing="5">
-                                <Label 
-                                Text="{Binding Nazwa}"
-                                FontSize="18"
-                                TextColor="Black"
-                                        />
+                                         VerticalOptions="Center"
+                                         Spacing="5">
 
-                                <Label
-                                Text="{Binding Cena,
-                                StringFormat='{0:F2} zł'}"
-                                FontSize="16"
-                                FontAttributes="Bold"
-                                TextColor="DarkGreen"
-                                        />
-                                <Label Margin="0,10,0,0"
-                                Text="Stan: "
-                                FontSize="15"
-                                FontAttributes="Bold"
-                                TextColor="Black"
-                                        />
+                                <Label Text="{Binding Nazwa}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
 
-                                <Label
-                                Text="{Binding Stan}"
-                                FontSize="14"
-                                TextColor="Black"
-                                        />
-                                <Label
-                                Text="Opis: "
-                                FontSize="15"
-                                FontAttributes="Bold"
-                                TextColor="Black"
-                                        />
-                                <Label
-                                Text="{Binding Opis}"
-                                FontSize="14"
-                                TextColor="Black"
-                                        />
+                                <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="DarkGreen"/>
+
+                                <Label Text="{Binding Stan, StringFormat='Stan: {0}'}"
+                               FontSize="14"
+                               TextColor="Black"/>
+
+                                <Label Text="{Binding Opis, StringFormat='Opis: {0}'}"
+                               FontSize="14"
+                               TextColor="Black"/>
+
                             </VerticalStackLayout>
-                        </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
 
-            <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="LightSteelBlue" >
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+
+
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" Padding="10"  BackgroundColor="White" >
                 
 
                     <VerticalStackLayout Spacing="5" Grid.Column="0">
                         <ImageButton 
-                            Source="menu.png"
-                            WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+                            Source="menu.svg"
+                            WidthRequest="1"
+                            HeightRequest="1"
+                            ></ImageButton>
 
-                    <Label Text="Menu" TextColor="White"
+                <Label Text="Menu" TextColor="Black"
                            HorizontalTextAlignment="Center" ></Label>
                     </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="5" Grid.Column="1">
                         <ImageButton 
-                            Source="koszyk.png"
+                            Source="koszyk.svg"
                             WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+                            HeightRequest="25"
+                            Clicked="OnKoszykClicked"></ImageButton>
 
-                    <Label Text="Koszyk" TextColor="White"
+                <Label Text="Koszyk" TextColor="Black"
                            HorizontalTextAlignment="Center" ></Label>
                     </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="5" Grid.Column="2">
                         <ImageButton 
-                            Source="wiecej.png"
+                            Source="wiecej.svg"
                             WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+                            HeightRequest="25"
+                            Clicked="OnWiecejClicked" ></ImageButton>
                     
-                        <Label Text="Więcej" TextColor="White"
+                        <Label Text="Więcej" TextColor="Black"
                            HorizontalTextAlignment="Center" ></Label>
                     </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="5" Grid.Column="3">
                     <ImageButton 
-                        Source="star.png"
+                        Source="star.svg"
                         WidthRequest="25"
-                        HeightRequest="25" ></ImageButton>
+                        HeightRequest="25"
+                        Clicked="OnUlubioneClicked" ></ImageButton>
 
-                    <Label Text="Ulubione" TextColor="White"
+                <Label Text="Ulubione" TextColor="Black"
                         HorizontalTextAlignment="Center" ></Label>
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="5" Grid.Column="4">
                     <ImageButton 
-                        Source="profil.png"
+                        Source="profil.svg"
                         WidthRequest="25"
-                        HeightRequest="25" ></ImageButton>
+                        HeightRequest="25"
+                        Clicked="OnProfilClicked"></ImageButton>
 
-                    <Label Text="Profil" TextColor="White"
+                <Label Text="Profil" TextColor="Black"
                         HorizontalTextAlignment="Center" ></Label>
                 </VerticalStackLayout>
 

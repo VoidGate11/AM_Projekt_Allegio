@@ -18,7 +18,8 @@
                 <ImageButton 
                             Source="menu.png"
                             WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+                            HeightRequest="25"
+                            Clicked="OnMainClicked"></ImageButton>
 
                 <Label Text="Menu" TextColor="White"
                            HorizontalTextAlignment="Center" ></Label>

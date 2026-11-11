@@ -16,53 +16,57 @@
 
             <VerticalStackLayout Spacing="5" Grid.Column="0">
                 <ImageButton 
-                            Source="menu.png"
-                            WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+            Source="menu.png"
+            WidthRequest="25"
+            HeightRequest="25"
+            Clicked="OnMainClicked"></ImageButton>
 
                 <Label Text="Menu" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+           HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="1">
                 <ImageButton 
-                            Source="koszyk.png"
-                            WidthRequest="25"
-                            HeightRequest="25"
-                            ></ImageButton>
+            Source="koszyk.png"
+            WidthRequest="25"
+            HeightRequest="25"
+            ></ImageButton>
 
                 <Label Text="Koszyk" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+           HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="2">
                 <ImageButton 
-                            Source="wiecej.png"
-                            WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+            Source="wiecej.png"
+            WidthRequest="25"
+            HeightRequest="25"
+            Clicked="OnWiecejClicked" ></ImageButton>
 
                 <Label Text="Więcej" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+           HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="3">
                 <ImageButton 
-                        Source="star.png"
-                        WidthRequest="25"
-                        HeightRequest="25" ></ImageButton>
+        Source="star.png"
+        WidthRequest="25"
+        HeightRequest="25"
+        Clicked="OnUlubioneClicked" ></ImageButton>
 
                 <Label Text="Ulubione" TextColor="White"
-                        HorizontalTextAlignment="Center" ></Label>
+        HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="4">
                 <ImageButton 
-                        Source="profil.png"
-                        WidthRequest="25"
-                        HeightRequest="25" ></ImageButton>
+        Source="profil.png"
+        WidthRequest="25"
+        HeightRequest="25"
+        Clicked="OnProfilClicked"></ImageButton>
 
                 <Label Text="Profil" TextColor="White"
-                        HorizontalTextAlignment="Center" ></Label>
+        HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
         </Grid>
