@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="TestBazyDanych.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Profil użytkownika"
+    BackgroundColor="#F3F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="18">
+
+            <Frame
+                BackgroundColor="White"
+                CornerRadius="18"
+                Padding="20"
+                HasShadow="True">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Twój profil"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="#202A44" />
+
+                    <Image
+                        x:Name="ProfileImage"
+                        Source="dotnet_bot.png"
+                        WidthRequest="130"
+                        HeightRequest="130"
+                        Aspect="AspectFill"
+                        HorizontalOptions="Center" />
+
+                    <Button
+                        Text="Wybierz zdjęcie profilowe"
+                        Clicked="OnChooseImageClicked"
+                        BackgroundColor="#3157C8"
+                        TextColor="White"
+                        CornerRadius="12"
+                        HeightRequest="45" />
+
+                    <Label Text="Nazwa użytkownika" FontAttributes="Bold" TextColor="#667085" />
+                    <Label x:Name="UserNameLabel" Text="Ładowanie..." FontSize="17" TextColor="#202A44" />
+
+                    <Label Text="Adres e-mail" FontAttributes="Bold" TextColor="#667085" />
+                    <Label x:Name="UserEmailLabel" Text="Ładowanie..." FontSize="17" TextColor="#202A44" />
+
+                    <Label Text="Rola" FontAttributes="Bold" TextColor="#667085" />
+                    <Label x:Name="UserRoleLabel" Text="Ładowanie..." FontSize="17" TextColor="#202A44" />
+
+                    <Label Text="Data utworzenia konta" FontAttributes="Bold" TextColor="#667085" />
+                    <Label x:Name="UserCreatedLabel" Text="Ładowanie..." FontSize="15" TextColor="#202A44" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <ActivityIndicator
+                x:Name="ProfileLoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                Color="#3157C8" />
+
+            <Label
+                x:Name="ProfileStatusLabel"
+                Text=""
+                HorizontalOptions="Center"
+                TextColor="#D32F2F" />
+
+            <Button
+                x:Name="BackToMainButton"
+                Text="Powrót do strony głównej"
+                Clicked="OnBackToMainClicked"
+                BackgroundColor="White"
+                TextColor="#3157C8"
+                BorderColor="#3157C8"
+                BorderWidth="1"
+                CornerRadius="12"
+                HeightRequest="52" />
+
+            <Button
+                Text="Wyloguj się"
+                Clicked="OnLogoutClicked"
+                BackgroundColor="#D32F2F"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

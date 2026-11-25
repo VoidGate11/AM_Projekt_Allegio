@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Allegio.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Logowanie"
+    BackgroundColor="#F3F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="28"
+            Spacing="18"
+            VerticalOptions="Center">
+
+            <Label
+                Text="Witaj!"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="#202A44"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Zaloguj się na swoje konto"
+                FontSize="15"
+                TextColor="#667085"
+                HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="Adres e-mail"
+                    TextColor="#202A44"
+                    FontAttributes="Bold" />
+
+                <Entry
+                    x:Name="EmailEntry"
+                    Placeholder="np. jan@example.com"
+                    Keyboard="Email"
+                    TextColor="#202A44"
+                    BackgroundColor="White"
+                    ClearButtonVisibility="WhileEditing" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label
+                    Text="Hasło"
+                    TextColor="#202A44"
+                    FontAttributes="Bold" />
+
+                <Entry
+                    x:Name="PasswordEntry"
+                    Placeholder="Wpisz hasło"
+                    IsPassword="True"
+                    TextColor="#202A44"
+                    BackgroundColor="White" />
+            </VerticalStackLayout>
+
+            <Button
+                x:Name="LoginButton"
+                Text="Zaloguj się"
+                Clicked="OnLoginClicked"
+                BackgroundColor="#3157C8"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="52" />
+
+            <Button
+                x:Name="GoToRegisterButton"
+                Text="Nie masz konta? Utwórz je"
+                Clicked="OnGoToRegisterClicked"
+                BackgroundColor="White"
+                TextColor="#3157C8"
+                BorderColor="#3157C8"
+                BorderWidth="1"
+                CornerRadius="12"
+                HeightRequest="52" />
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                Color="#3157C8" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text=""
+                TextColor="#D32F2F"
+                HorizontalTextAlignment="Center"
+                FontSize="14" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

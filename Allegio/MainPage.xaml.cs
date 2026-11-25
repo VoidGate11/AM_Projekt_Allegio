@@ -1,6 +1,6 @@
 ﻿
+using Allegio.Services;
 using System.Collections.ObjectModel;
-
 
 //using Xamarin.KotlinX.Coroutines.Channels;
 
@@ -8,8 +8,40 @@ namespace Allegio;
 
 public partial class MainPage : ContentPage
 {
-    private readonly ILightSensorService _lightSensor;
+    private readonly LightThemeService _lightThemeService;
+    private readonly FirebaseAuthService _authService;
+    private readonly FirebaseDatabaseService _databaseService;
+
     public ObservableCollection<Produkty> Produkty { get; } = new();
+    private async Task LoadProductsAsync()
+    {
+        try
+        {
+            var products = await _databaseService.GetProductsAsync();
+            var displayProducts = products.Select(product => new Produkty
+            {
+                Nazwa = product.Nazwa,
+                Cena = product.Cena,
+                Opis = product.Opis,
+                Stan = string.Empty,
+                Image = string.IsNullOrWhiteSpace(product.ImageBase64)
+                    ? null
+                    : ImageSource.FromStream(() =>
+                        new MemoryStream(Convert.FromBase64String(product.ImageBase64)))
+            }).ToList();
+
+            Produkty.Clear();
+            foreach (var product in displayProducts)
+                Produkty.Add(product);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync(
+                "Błąd",
+                $"Nie udało się pobrać produktów: {ex.Message}",
+                "OK");
+        }
+    }
 
     private async void OnKoszykClicked(object sender, EventArgs e)
     {
@@ -30,32 +62,16 @@ public partial class MainPage : ContentPage
     {
         await Shell.Current.GoToAsync(nameof(Ulubione));
     }
-    private void UpdateBackgroundColor(float lux)
-    {
-        Color color;
-
-        if (lux <= 50)
-            color = Colors.Black;
-        else if (lux <= 200)
-            color = Colors.White;
-        else if (lux <= 500)
-            color = Colors.Green;
-        else if (lux <= 5000)
-            color = Colors.Yellow;
-        else
-            color = Colors.Orange;
-
-        MainThread.BeginInvokeOnMainThread(() =>
-        {
-            BackgroundColor = color;
-        });
-    }
-
-    public MainPage(ILightSensorService lightSensor)
+    public MainPage(
+        FirebaseAuthService authService,
+        FirebaseDatabaseService databaseService,
+        LightThemeService lightThemeService)
     {
         InitializeComponent();
 
-        _lightSensor = lightSensor;
+        _authService = authService;
+        _databaseService = databaseService;
+        _lightThemeService = lightThemeService;
 
         BindingContext = this;
 
@@ -64,74 +80,23 @@ public partial class MainPage : ContentPage
         BindingContext = this;
 
 
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "MACBOOK AIR 13'",
-            Cena = 4000m,
-            Image = "test.jpg",
-            Stan = "Stan jak nowy",
-            Opis = "nie przyjmujemy zwroty"
-        });
 
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "Acer Nitro",
-            Cena = 4000m,
-            Image = "lapt.jpg",
-            Stan = "Stan jak nowy"
-        });
-
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "MAC PRO",
-            Cena = 4000m,
-            Image = "test2.jpg",
-            Stan = "Stan jak nowy"
-        });
-
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "Komputer Gamingowy",
-            Cena = 4000m,
-            Image = "test3.jpg"
-        });
-
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "PlayStation 5",
-            Cena = 4000m,
-            Image = "ps5.jpg"
-        });
-
-        Produkty.Add(new Produkty
-        {
-            Nazwa = "Rtx 9090",
-            Cena = 4000m,
-            Image = "rtx9090.jpg"
-        });
 
     }
 
 
-    private void OnLightChanged(object? sender, float lux)
-    {
-        UpdateBackgroundColor(lux);
-    }
-
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
 
-        _lightSensor.LightChanged += OnLightChanged;
-        _lightSensor.Start();
+        _lightThemeService.ActivatePage(this);
+        await LoadProductsAsync();
     }
 
     protected override void OnDisappearing()
     {
         base.OnDisappearing();
-
-        _lightSensor.LightChanged -= OnLightChanged;
-        _lightSensor.Stop();
+        _lightThemeService.DeactivatePage(this);
     }
 
 }

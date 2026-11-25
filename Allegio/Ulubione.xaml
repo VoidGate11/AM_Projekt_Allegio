@@ -2,16 +2,16 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
            
-             x:Class="Allegio.Ulubione" BackgroundColor="White">
+             x:Class="Allegio.Ulubione" BackgroundColor="{DynamicResource SensorPageBackgroundColor}">
 
     <Grid RowDefinitions="Auto, * ,Auto">
         <Border Padding="15"
                 Margin="0,5"
-                Stroke="#DDDDDD"></Border>
+                Stroke="{DynamicResource SensorPageTextColor}"></Border>
 
 
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="LightSteelBlue" >
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="{DynamicResource SensorPageBackgroundColor}" >
 
 
             <VerticalStackLayout Spacing="5" Grid.Column="0">
@@ -21,8 +21,8 @@
                             HeightRequest="25"
                             Clicked="OnMainClicked"></ImageButton>
 
-                <Label Text="Menu" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+                <Label Text="Menu" TextColor="{DynamicResource SensorPageTextColor}"
+                            HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="1">
@@ -32,8 +32,8 @@
                             HeightRequest="25"
                             Clicked="OnKoszykClicked"></ImageButton>
 
-                <Label Text="Koszyk" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+                <Label Text="Koszyk" TextColor="{DynamicResource SensorPageTextColor}"
+                            HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="2">
@@ -43,8 +43,8 @@
                             HeightRequest="25"
                             Clicked="OnWiecejClicked"></ImageButton>
 
-                <Label Text="Więcej" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
+                <Label Text="Więcej" TextColor="{DynamicResource SensorPageTextColor}"
+                            HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="5" Grid.Column="3">
@@ -53,7 +53,7 @@
                         WidthRequest="25"
                         HeightRequest="25" ></ImageButton>
 
-                <Label Text="Ulubione" TextColor="White"
+                <Label Text="Ulubione" TextColor="{DynamicResource SensorPageTextColor}"
                         HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 
@@ -64,7 +64,7 @@
                         HeightRequest="25"
                         Clicked="OnProfilClicked"></ImageButton>
 
-                <Label Text="Profil" TextColor="White"
+                <Label Text="Profil" TextColor="{DynamicResource SensorPageTextColor}"
                         HorizontalTextAlignment="Center" ></Label>
             </VerticalStackLayout>
 

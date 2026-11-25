@@ -1,73 +1,92 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-           
-             x:Class="Allegio.Profil" BackgroundColor="White">
+<ContentPage
+    x:Class="Allegio.Profil"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Profil użytkownika"
+    BackgroundColor="{DynamicResource SensorPageBackgroundColor}">
 
-    <Grid RowDefinitions="Auto, * ,Auto">
-        <Border Padding="15"
-                Margin="0,5"
-                Stroke="#DDDDDD"></Border>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="18">
 
+            <Frame
+                BackgroundColor="{DynamicResource SensorPageBackgroundColor}"
+                CornerRadius="18"
+                Padding="20"
+                HasShadow="True">
 
+                <VerticalStackLayout Spacing="14">
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="LightSteelBlue" >
+                    <Label
+                        Text="Twój profil"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource SensorPageTextColor}" />
 
+                    <Image
+                        x:Name="ProfileImage"
+                        Source="dotnet_bot.png"
+                        WidthRequest="130"
+                        HeightRequest="130"
+                        Aspect="AspectFill"
+                        HorizontalOptions="Center" />
 
-            <VerticalStackLayout Spacing="5" Grid.Column="0">
-                <ImageButton 
-                            Source="menu.png"
-                            WidthRequest="25"
-                            HeightRequest="25"
-                            Clicked="OnMainClicked"></ImageButton>
+                    <Button
+                        Text="Wybierz zdjęcie profilowe"
+                        Clicked="OnChooseImageClicked"
+                        BackgroundColor="{DynamicResource SensorPageTextColor}"
+                        TextColor="{DynamicResource SensorPageBackgroundColor}"
+                        CornerRadius="12"
+                        HeightRequest="45" />
 
-                <Label Text="Menu" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
-            </VerticalStackLayout>
+                    <Label Text="Nazwa użytkownika" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label x:Name="UserNameLabel" Text="Ładowanie..." FontSize="17" TextColor="{DynamicResource SensorPageTextColor}" />
 
-            <VerticalStackLayout Spacing="5" Grid.Column="1">
-                <ImageButton 
-                            Source="koszyk.png"
-                            WidthRequest="25"
-                            HeightRequest="25"
-                            Clicked="OnKoszykClicked"></ImageButton>
+                    <Label Text="Adres e-mail" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label x:Name="UserEmailLabel" Text="Ładowanie..." FontSize="17" TextColor="{DynamicResource SensorPageTextColor}" />
 
-                <Label Text="Koszyk" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
-            </VerticalStackLayout>
+                    <Label Text="Rola" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label x:Name="UserRoleLabel" Text="Ładowanie..." FontSize="17" TextColor="{DynamicResource SensorPageTextColor}" />
 
-            <VerticalStackLayout Spacing="5" Grid.Column="2">
-                <ImageButton 
-                            Source="wiecej.png"
-                            WidthRequest="25"
-                            HeightRequest="25" ></ImageButton>
+                    <Label Text="Data utworzenia konta" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label x:Name="UserCreatedLabel" Text="Ładowanie..." FontSize="15" TextColor="{DynamicResource SensorPageTextColor}" />
 
-                <Label Text="Więcej" TextColor="White"
-                           HorizontalTextAlignment="Center" ></Label>
-            </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
 
-            <VerticalStackLayout Spacing="5" Grid.Column="3">
-                <ImageButton 
-                        Source="star.png"
-                        WidthRequest="25"
-                        HeightRequest="25" ></ImageButton>
+            <ActivityIndicator
+                x:Name="ProfileLoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                Color="{DynamicResource SensorPageTextColor}" />
 
-                <Label Text="Ulubione" TextColor="White"
-                        HorizontalTextAlignment="Center" ></Label>
-            </VerticalStackLayout>
+            <Label
+                x:Name="ProfileStatusLabel"
+                Text=""
+                HorizontalOptions="Center"
+                TextColor="{DynamicResource SensorPageTextColor}" />
 
-            <VerticalStackLayout Spacing="5" Grid.Column="4">
-                <ImageButton 
-                        Source="profil.png"
-                        WidthRequest="25"
-                        HeightRequest="25"
-                        ></ImageButton>
+            <Button
+                x:Name="BackToMainButton"
+                Text="Powrót do strony głównej"
+                Clicked="OnBackToMainClicked"
+                BackgroundColor="{DynamicResource SensorPageTextColor}"
+                TextColor="{DynamicResource SensorPageBackgroundColor}"
+                BorderColor="{DynamicResource SensorPageTextColor}"
+                BorderWidth="1"
+                CornerRadius="12"
+                HeightRequest="52" />
 
-                <Label Text="Profil" TextColor="White"
-                        HorizontalTextAlignment="Center" ></Label>
-            </VerticalStackLayout>
+            <Button
+                Text="Wyloguj się"
+                Clicked="OnLogoutClicked"
+                BackgroundColor="{DynamicResource SensorPageTextColor}"
+                TextColor="{DynamicResource SensorPageBackgroundColor}"
+                CornerRadius="12"
+                HeightRequest="50" />
 
-        </Grid>
-    </Grid>
-
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -7,8 +7,8 @@
     Title="Allegio">
 
     <ShellContent
+        x:Name="mainPageContent"
         Title="Allegio"
-        ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
 </Shell>
