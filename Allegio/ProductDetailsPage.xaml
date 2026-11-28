@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Allegio.ProductDetailsPage"
+             BackgroundColor="{DynamicResource SensorPageBackgroundColor}">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="16">
+            <CarouselView ItemsSource="{Binding ProductImages}"
+                          HeightRequest="300"
+                          IsVisible="{Binding HasProductGallery}">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding .}"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Fill" />
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+            <Image Source="{Binding Product.DisplayImage}"
+                   HeightRequest="300"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Fill"
+                   IsVisible="{Binding HasSingleProductImage}" />
+
+            <Label Text="{Binding Product.Nazwa}"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <Label Text="{Binding Product.Cena, StringFormat='{0:F2} zł'}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <Label Text="{Binding Product.Opis}"
+                   FontSize="16"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <Label Text="{Binding Product.DataStworzenia, StringFormat='Dodano: {0}'}"
+                   FontSize="12"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Product.Tags}" Spacing="6">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}"
+                               TextColor="{DynamicResource SensorPageTextColor}" />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Dodaj do koszyka"
+                    Clicked="OnAddToCartClicked"
+                    IsEnabled="{Binding CanAddToCart}"
+                    BackgroundColor="{DynamicResource SensorPageTextColor}"
+                    TextColor="{DynamicResource SensorPageBackgroundColor}" />
+            <Button Text="{Binding FavoriteButtonText}"
+                    Clicked="OnFavoriteClicked"
+                    IsEnabled="{Binding CanChangeFavorite}"
+                    BackgroundColor="Transparent"
+                    TextColor="{DynamicResource SensorPageTextColor}"
+                    BorderColor="{DynamicResource SensorPageTextColor}"
+                    BorderWidth="1" />
+
+            <Label Text="Podobne produkty"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   Margin="0,12,0,0"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <ActivityIndicator IsRunning="{Binding IsLoadingSimilarProducts}"
+                               IsVisible="{Binding IsLoadingSimilarProducts}"
+                               Color="{DynamicResource SensorPageTextColor}" />
+            <Label Text="{Binding SimilarProductsMessage}"
+                   IsVisible="{Binding HasNoSimilarProducts}"
+                   TextColor="{DynamicResource SensorPageTextColor}" />
+            <CollectionView ItemsSource="{Binding SimilarProducts}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="205"
+                            IsVisible="{Binding HasSimilarProducts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border WidthRequest="155"
+                                Margin="0,0,12,0"
+                                Padding="10"
+                                Stroke="{DynamicResource SensorPageTextColor}"
+                                StrokeThickness="1">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnSimilarProductTapped" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="6">
+                                <Image Source="{Binding DisplayImage}"
+                                       HeightRequest="112"
+                                       Aspect="AspectFit" />
+                                <Label Text="{Binding Nazwa}"
+                                       FontAttributes="Bold"
+                                       LineBreakMode="TailTruncation"
+                                       TextColor="{DynamicResource SensorPageTextColor}" />
+                                <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}"
+                                       TextColor="{DynamicResource SensorPageTextColor}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

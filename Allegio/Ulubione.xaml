@@ -7,9 +7,37 @@
     <Grid RowDefinitions="Auto, * ,Auto">
         <Border Padding="15"
                 Margin="0,5"
-                Stroke="{DynamicResource SensorPageTextColor}"></Border>
+                Stroke="{DynamicResource SensorPageTextColor}">
+            <Label Text="Ulubione" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+        </Border>
 
-
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Produkty}" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="{DynamicResource SensorPageTextColor}" StrokeThickness="1" Margin="0,5" Padding="10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Image Source="{Binding Image}" WidthRequest="72" HeightRequest="72" Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProductTapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                <VerticalStackLayout.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProductTapped" />
+                                </VerticalStackLayout.GestureRecognizers>
+                                <Label Text="{Binding Nazwa}" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                                <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}" TextColor="{DynamicResource SensorPageTextColor}" />
+                                <Label Text="{Binding Opis}" TextColor="{DynamicResource SensorPageTextColor}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="6">
+                                <Button Text="Usuń z ulubionych" Clicked="OnRemoveFavoriteClicked" />
+                                <Button Text="Dodaj do koszyka" Clicked="OnAddToCartClicked" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
         <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="{DynamicResource SensorPageBackgroundColor}" >
 

@@ -35,6 +35,7 @@ public static class MauiProgram
         builder.Services.AddTransient<Profil>();
         builder.Services.AddTransient<Wiecej>();
         builder.Services.AddTransient<Ulubione>();
+        builder.Services.AddTransient<ProductDetailsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

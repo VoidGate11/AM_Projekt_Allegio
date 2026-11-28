@@ -46,10 +46,14 @@
                             StrokeShape="RoundRectangle 10">
 
                                 <Image Source="{Binding Image}"
-                               Aspect="AspectFit"
-                               VerticalOptions="Center"
-                               HorizontalOptions="Center"
-                               HeightRequest="110"/>
+                                Aspect="AspectFit"
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                HeightRequest="110">
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnProductTapped" />
+                                    </Image.GestureRecognizers>
+                                </Image>
                             </Border>
 
                             <!-- Informacje o produkcie -->
@@ -57,10 +61,14 @@
                                          VerticalOptions="Center"
                                          Spacing="5">
 
-                                <Label Text="{Binding Nazwa}"
-                               FontSize="20"
-                               FontAttributes="Bold"
-                               TextColor="{DynamicResource SensorPageTextColor}"/>
+                                 <Label Text="{Binding Nazwa}"
+                                FontSize="20"
+                                FontAttributes="Bold"
+                                TextColor="{DynamicResource SensorPageTextColor}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnProductTapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
 
                                 <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}"
                                FontSize="18"
@@ -71,11 +79,20 @@
                                FontSize="14"
                                TextColor="{DynamicResource SensorPageTextColor}"/>
 
-                                <Label Text="{Binding Opis, StringFormat='Opis: {0}'}"
-                               FontSize="14"
-                               TextColor="{DynamicResource SensorPageTextColor}"/>
+                                    <Label Text="{Binding Opis, StringFormat='Opis: {0}'}"
+                                   FontSize="14"
+                                   TextColor="{DynamicResource SensorPageTextColor}"/>
 
-                            </VerticalStackLayout>
+                                   <Button Text="{Binding FavoriteButtonText}"
+                                           Clicked="OnFavoriteClicked"
+                                           BackgroundColor="{DynamicResource SensorPageTextColor}"
+                                           TextColor="{DynamicResource SensorPageBackgroundColor}" />
+                                   <Button Text="Dodaj do koszyka"
+                                           Clicked="OnAddToCartClicked"
+                                           BackgroundColor="{DynamicResource SensorPageTextColor}"
+                                           TextColor="{DynamicResource SensorPageBackgroundColor}" />
+
+                                </VerticalStackLayout>
 
                         </Grid>
 

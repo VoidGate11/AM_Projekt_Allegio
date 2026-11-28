@@ -26,5 +26,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             nameof(Ulubione),
             typeof(Ulubione));
+
+        Routing.RegisterRoute(
+            nameof(ProductDetailsPage),
+            typeof(ProductDetailsPage));
     }
 }

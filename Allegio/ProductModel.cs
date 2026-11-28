@@ -10,6 +10,8 @@ public class ProductModel
     public decimal Cena { get; set; }
     public string DataStworzenia { get; set; } = string.Empty;
     public string ImageBase64 { get; set; } = string.Empty;
+    public List<string> ImagesBase64 { get; set; } = new();
+    public List<string> Tags { get; set; } = new();
 
     [JsonIgnore]
     public ImageSource? DisplayImage { get; set; }

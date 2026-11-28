@@ -4,14 +4,64 @@
            
              x:Class="Allegio.Koszyk" BackgroundColor="{DynamicResource SensorPageBackgroundColor}">
 
-    <Grid RowDefinitions="Auto, * ,Auto">
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
         <Border Padding="15"
                 Margin="0,5"
-                Stroke="{DynamicResource SensorPageTextColor}"></Border>
-        
-        
-        
-        <Grid Grid.Row="2" ColumnDefinitions="*,*,*,*,*" BackgroundColor="{DynamicResource SensorPageBackgroundColor}" >
+                Stroke="{DynamicResource SensorPageTextColor}">
+            <Label Text="Koszyk" FontSize="22" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+        </Border>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Produkty}" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="{DynamicResource SensorPageTextColor}" StrokeThickness="1" Margin="0,5" Padding="10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Image Source="{Binding Image}" WidthRequest="72" HeightRequest="72" Aspect="AspectFit">
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProductTapped" />
+                                </Image.GestureRecognizers>
+                            </Image>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                <Label Text="{Binding Nazwa}" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnProductTapped" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="{Binding Cena, StringFormat='{0:F2} zł'}" TextColor="{DynamicResource SensorPageTextColor}" />
+                                <Label Text="{Binding LineTotal, StringFormat='Suma: {0:F2} zł'}" TextColor="{DynamicResource SensorPageTextColor}" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Button Text="-" Clicked="OnDecreaseQuantityClicked" CommandParameter="{Binding .}" IsEnabled="{Binding CanDecrease}" WidthRequest="44" HeightRequest="44" />
+                                    <Label Text="{Binding Quantity}" VerticalOptions="Center" HorizontalTextAlignment="Center" WidthRequest="32" TextColor="{DynamicResource SensorPageTextColor}" />
+                                    <Button Text="+" Clicked="OnIncreaseQuantityClicked" CommandParameter="{Binding .}" IsEnabled="{Binding CanIncrease}" WidthRequest="44" HeightRequest="44" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                            <ImageButton Grid.Column="2" Source="trash.svg" Clicked="OnRemoveFromCartClicked" WidthRequest="44" HeightRequest="44" Padding="10" VerticalOptions="Center" BackgroundColor="White" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Border Grid.Row="2" Margin="12,4" Padding="14" Stroke="{DynamicResource SensorPageTextColor}" StrokeThickness="1">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Wartość produktów" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label Grid.Column="1" Text="{Binding ProductsTotalText}" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Dostawa" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label Grid.Column="1" Text="{Binding DeliveryTotalText}" TextColor="{DynamicResource SensorPageTextColor}" />
+                </Grid>
+                <BoxView HeightRequest="1" Color="{DynamicResource SensorPageTextColor}" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="DO ZAPŁATY" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                    <Label Grid.Column="1" Text="{Binding OrderTotalText}" FontSize="20" FontAttributes="Bold" TextColor="{DynamicResource SensorPageTextColor}" />
+                </Grid>
+                <Button Text="Przejdź do zamówienia" Clicked="OnCheckoutClicked" IsEnabled="{Binding HasItems}" BackgroundColor="{DynamicResource SensorPageTextColor}" TextColor="{DynamicResource SensorPageBackgroundColor}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*,*" BackgroundColor="{DynamicResource SensorPageBackgroundColor}" >
 
 
             <VerticalStackLayout Spacing="5" Grid.Column="0">
