@@ -4,15 +4,32 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Allegio.Services;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace Allegio;
 
 public partial class Koszyk : ContentPage, INotifyPropertyChanged
 {
     private const decimal DeliveryCost = 15m;
+    private const double ShakeImpulseThresholdGs = 1.35;
+    private const double ShakeRearmThresholdGs = 0.55;
+    private static readonly TimeSpan ShakeImpulseWindow = TimeSpan.FromMilliseconds(850);
+    private static readonly TimeSpan ShakePromptCooldown = TimeSpan.FromSeconds(3);
     private readonly LightThemeService _lightThemeService;
     private readonly FirebaseDatabaseService _databaseService;
+    private readonly object _shakeStateLock = new();
     private bool _isLoading;
+    private volatile bool _isCartVisible;
+    private bool _isAccelerometerStarted;
+    private bool _isShakeConfirmationPending;
+    private bool _shakeImpulseArmed = true;
+    private bool _hasGravityEstimate;
+    private bool _hasShownAccelerometerUnavailable;
+    private double _gravityX;
+    private double _gravityY;
+    private double _gravityZ;
+    private DateTimeOffset? _firstShakeImpulseAt;
+    private DateTimeOffset _lastShakePromptAt = DateTimeOffset.MinValue;
 
     public ObservableCollection<CartProductViewModel> Produkty { get; } = new();
     public decimal ProductsTotal => Produkty.Sum(item => checked(item.Cena * item.Quantity));
@@ -40,14 +57,199 @@ public partial class Koszyk : ContentPage, INotifyPropertyChanged
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        _isCartVisible = true;
         _lightThemeService.ActivatePage(this);
+        await StartShakeDetectionAsync();
         await LoadCartAsync();
     }
 
     protected override void OnDisappearing()
     {
+        _isCartVisible = false;
+        StopShakeDetection();
         base.OnDisappearing();
         _lightThemeService.DeactivatePage(this);
+    }
+
+    private async Task StartShakeDetectionAsync()
+    {
+        if (_isAccelerometerStarted)
+            return;
+
+        if (!Accelerometer.Default.IsSupported)
+        {
+            if (!_hasShownAccelerometerUnavailable)
+            {
+                _hasShownAccelerometerUnavailable = true;
+                await DisplayAlertAsync("Potrząśnięcie", "To urządzenie nie obsługuje akcelerometru. Opróżnianie koszyka przez potrząśnięcie jest niedostępne.", "OK");
+            }
+
+            return;
+        }
+
+        ResetShakeDetectionState();
+        Accelerometer.Default.ReadingChanged += OnAccelerometerReadingChanged;
+        try
+        {
+            Accelerometer.Default.Start(SensorSpeed.Game);
+            _isAccelerometerStarted = true;
+        }
+        catch (Exception ex)
+        {
+            Accelerometer.Default.ReadingChanged -= OnAccelerometerReadingChanged;
+            System.Diagnostics.Debug.WriteLine($"[CartShake] Could not start accelerometer: {ex}");
+            await DisplayAlertAsync("Potrząśnięcie", $"Nie udało się uruchomić akcelerometru: {ex.Message}", "OK");
+        }
+    }
+
+    private void StopShakeDetection()
+    {
+        if (!_isAccelerometerStarted)
+            return;
+
+        Accelerometer.Default.ReadingChanged -= OnAccelerometerReadingChanged;
+        try
+        {
+            Accelerometer.Default.Stop();
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[CartShake] Could not stop accelerometer: {ex}");
+        }
+        finally
+        {
+            _isAccelerometerStarted = false;
+            ResetShakeDetectionState();
+        }
+    }
+
+    private void OnAccelerometerReadingChanged(object? sender, AccelerometerChangedEventArgs e)
+    {
+        bool shakeDetected = false;
+        var now = DateTimeOffset.UtcNow;
+        lock (_shakeStateLock)
+        {
+            if (!_isCartVisible || _isShakeConfirmationPending || now - _lastShakePromptAt < ShakePromptCooldown)
+                return;
+
+            double x = e.Reading.Acceleration.X;
+            double y = e.Reading.Acceleration.Y;
+            double z = e.Reading.Acceleration.Z;
+            if (!_hasGravityEstimate)
+            {
+                _gravityX = x;
+                _gravityY = y;
+                _gravityZ = z;
+                _hasGravityEstimate = true;
+                return;
+            }
+
+            const double gravityFilterFactor = 0.8;
+            _gravityX = gravityFilterFactor * _gravityX + (1 - gravityFilterFactor) * x;
+            _gravityY = gravityFilterFactor * _gravityY + (1 - gravityFilterFactor) * y;
+            _gravityZ = gravityFilterFactor * _gravityZ + (1 - gravityFilterFactor) * z;
+            double linearX = x - _gravityX;
+            double linearY = y - _gravityY;
+            double linearZ = z - _gravityZ;
+            double impulseMagnitude = Math.Sqrt(linearX * linearX + linearY * linearY + linearZ * linearZ);
+
+            if (!_shakeImpulseArmed)
+            {
+                if (impulseMagnitude <= ShakeRearmThresholdGs)
+                    _shakeImpulseArmed = true;
+                return;
+            }
+
+            if (impulseMagnitude < ShakeImpulseThresholdGs)
+                return;
+
+            _shakeImpulseArmed = false;
+            if (_firstShakeImpulseAt is null || now - _firstShakeImpulseAt > ShakeImpulseWindow)
+            {
+                _firstShakeImpulseAt = now;
+                return;
+            }
+
+            _firstShakeImpulseAt = null;
+            _isShakeConfirmationPending = true;
+            shakeDetected = true;
+        }
+
+        if (shakeDetected)
+            MainThread.BeginInvokeOnMainThread(async () => await ConfirmEmptyCartAfterShakeAsync());
+    }
+
+    private async Task ConfirmEmptyCartAfterShakeAsync()
+    {
+        try
+        {
+            if (!_isCartVisible || !HasItems)
+                return;
+
+            bool confirmed = await DisplayAlertAsync(
+                "Koszyk",
+                "Wykryto potrząśnięcie. Czy chcesz opróżnić koszyk?",
+                "Tak",
+                "Nie");
+
+            if (!_isCartVisible || !confirmed)
+                return;
+
+            var failedItems = new List<string>();
+            foreach (var item in Produkty.ToArray())
+            {
+                try
+                {
+                    await _databaseService.SetCartItemQuantityAsync(item.Id, 0);
+                    Produkty.Remove(item);
+                }
+                catch (Exception ex)
+                {
+                    failedItems.Add($"{item.Nazwa}: {ex.Message}");
+                }
+            }
+
+            if (failedItems.Count == 0)
+            {
+                await DisplayAlertAsync("Koszyk", "Koszyk został opróżniony.", "OK");
+            }
+            else
+            {
+                await DisplayAlertAsync(
+                    "Koszyk",
+                    $"Nie udało się usunąć wszystkich produktów. Pozostałe pozycje nie zostały usunięte z widoku:\n{string.Join("\n", failedItems)}",
+                    "OK");
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[CartShake] Confirmation or clear operation failed: {ex}");
+            await DisplayAlertAsync("Koszyk", $"Nie udało się opróżnić koszyka: {ex.Message}", "OK");
+        }
+        finally
+        {
+            lock (_shakeStateLock)
+            {
+                _isShakeConfirmationPending = false;
+                _shakeImpulseArmed = true;
+                _firstShakeImpulseAt = null;
+                _lastShakePromptAt = DateTimeOffset.UtcNow;
+            }
+        }
+    }
+
+    private void ResetShakeDetectionState()
+    {
+        lock (_shakeStateLock)
+        {
+            _hasGravityEstimate = false;
+            _gravityX = 0;
+            _gravityY = 0;
+            _gravityZ = 0;
+            _firstShakeImpulseAt = null;
+            _shakeImpulseArmed = true;
+            _isShakeConfirmationPending = false;
+        }
     }
 
     private async Task LoadCartAsync()
